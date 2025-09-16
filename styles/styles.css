@@ -1,0 +1,64 @@
+/* Estilos modernos y minimalistas */
+body {
+    background: #f5f6fa;
+    font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+    color: #222;
+    margin: 0;
+    padding: 0;
+}
+
+h2, h3 {
+    text-align: center;
+    font-weight: 500;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+table, th, td {
+    border: 1px solid #e0e0e0;
+    border-collapse: collapse;
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 15px;
+    background: #fff;
+}
+
+table {
+    width: 90%;
+    margin: 30px auto 20px auto;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th {
+    background: #f7f7f7;
+    font-weight: 600;
+    color: #333;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+tbody tr:hover {
+    background: #f0f4f8;
+}
+
+input[type="text"], select {
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 15px;
+    background: #fafafa;
+    transition: border-color 0.2s;
+    outline: none;
+    margin-right: 8px;
+}
+
+input[type="text"]:focus, select:focus {
+    border-color: #a0aec0;
+}
+
+label {
+    font-size: 15px;
+    color: #444;
+    margin-right: 6px;
+}

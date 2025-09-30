@@ -38,12 +38,12 @@
             <table class="table table-bordered table-hover align-middle">
                 <thead class="table-light">
                     <tr>
-                        <th>no_emp</th>
-                        <th>fecha_nacimiento</th>
-                        <th>nombre</th>
-                        <th>apellido</th>
-                        <th>genero</th>
-                        <th>fecha_ingreso</th>
+                        <th class="sort asc" data-column="no_emp">no_emp</th>
+                        <th class="sort asc" data-column="fecha_nacimiento">fecha_nacimiento</th>
+                        <th class="sort asc" data-column="nombre">nombre</th>
+                        <th class="sort asc" data-column="apellido">apellido</th>
+                        <th class="sort asc" data-column="genero">genero</th>
+                        <th class="sort asc" data-column="fecha_ingreso">fecha_ingreso</th>
                         <th>Editar</th>
                         <th>Eliminar</th>
                     </tr>
@@ -57,32 +57,37 @@
                 <label id="lbl-total" class="form-label"></label>
             </div>
             <div class="col-md-6 text-end" id="nav-paginacion"></div>
+
+            <input type="hidden" id="pagina" value="1">
+            <input type="hidden" id="OrderCol" value="0">
+            <input type="hidden" id="pagoderType" value="asc">
         </div>
     </div>
 
     <script>
-        let paginaActual = 1;
-        getData(paginaActual);
-        window.addEventListener('DOMContentLoaded', getData);
+        getData();
 
         document.getElementById('campo').addEventListener('keyup', function(){ 
-            getData(1);
+            getData();
         }, false);
         document.getElementById('num_registros').addEventListener('change', function(){ 
-            getData(paginaActual);
+            getData();
         }, false);
 
         document.querySelector('form').addEventListener('submit', function(e) {
             e.preventDefault();
         });
 
-        function getData(pagina){
+        function getData(){
             let input = document.getElementById('campo').value;
             let content = document.getElementById('content');
             let num_registros = document.getElementById('num_registros').value;
-            
-            if (pagina != null) {
-                paginaActual = pagina;
+            let pagina = document.getElementById('pagina').value;
+            let orderCol = document.getElementById('OrderCol').value;
+            let orderType = document.getElementById('pagoderType').value;
+
+            if (pagina == null) {
+                pagina = 1;
             }
 
             let url = 'load.php';
@@ -90,6 +95,8 @@
             formData.append('campo', input);
             formData.append('registros', num_registros);
             formData.append('pagina', pagina);
+            formData.append('orderCol', orderCol);
+            formData.append('orderType', orderType);
 
             fetch(url, {
                 method: 'POST',
@@ -105,6 +112,33 @@
                 content.innerHTML = '<tr><td colspan="8">Error al cargar datos.</td></tr>';
                 console.log('Error:', err);
             });
+        }
+        function nextPage(pagina) {
+            document.getElementById('pagina').value = pagina;
+            getData();
+        }
+
+        let columnas = document.getElementsByClassName('sort');
+        let tamanio = columnas.length;
+        for (let i = 0; i < tamanio; i++) {
+            columnas[i].addEventListener('click', ordenar );
+        }
+
+        function ordenar(e) {
+            let elemento = e.target;
+            document.getElementById('OrderCol').value = e.target.cellIndex;
+
+            if (elemento.classList.contains('asc')) {
+                document.getElementById('pagoderType').value = 'asc';
+                elemento.classList.remove('asc');
+                elemento.classList.add('desc');
+            } else {
+                document.getElementById('pagoderType').value = 'desc';
+                elemento.classList.remove('desc');
+                elemento.classList.add('asc');
+            }
+
+            getData();
         }
     </script>
 </body>

@@ -37,7 +37,18 @@ if (!$pagina) {
 
 $slimit = "LIMIT $inicio, $limit";
 
-$sql = "SELECT SQL_CALC_FOUND_ROWS " . implode(", ", $columns) . " FROM $table $where $slimit";
+// Ordenar
+$sOrder = "";
+if (isset($_POST['orderCol'])) {
+    $orderCol = (int)$_POST['orderCol'];
+    $orderType = $_POST['orderType'] === 'asc' ? 'ASC' : 'DESC';
+
+    if (isset($columns[$orderCol])) {
+        $sOrder = "ORDER BY " . $columns[$orderCol] . " $orderType";
+    }
+}
+
+$sql = "SELECT SQL_CALC_FOUND_ROWS " . implode(", ", $columns) . " FROM $table $where $sOrder $slimit";
 
 $resultado = $conn->query($sql);
 
@@ -72,8 +83,8 @@ if ($num_rows > 0) {
         $output['data'] .= '<td>' . htmlspecialchars($row['apellido']) . '</td>';
         $output['data'] .= '<td>' . htmlspecialchars($row['genero']) . '</td>';
         $output['data'] .= '<td>' . htmlspecialchars($row['fecha_ingreso']) . '</td>';
-        $output['data'] .= '<td><a href="update.php?no_emp=' . urlencode($row['no_emp']) . '">Editar</a></td>';
-        $output['data'] .= '<td><a href="delete.php?no_emp=' . urlencode($row['no_emp']) . '">Eliminar</a></td>';
+        $output['data'] .= '<td><a class="btn btn-warning btn-sm" href="update.php?no_emp=' . urlencode($row['no_emp']) . '">Editar</a></td>';
+        $output['data'] .= '<td><a class="btn btn-danger btn-sm" href="delete.php?no_emp=' . urlencode($row['no_emp']) . '">Eliminar</a></td>';
         $output['data'] .= '</tr>';
     }
 } else {
@@ -100,7 +111,7 @@ if ($output['totalRegistros'] > 0) {
         if ($i == $pagina) {
             $output['paginacion'] .= '<li class="page-item active"><a class="page-link" href="#" onclick="getData(' . $i . ')">' . $i . '</a></li>';
         } else {
-            $output['paginacion'] .= '<li class="page-item"><a class="page-link" href="#" onclick="getData(' . $i . ')">' . $i . '</a></li>';
+            $output['paginacion'] .= '<li class="page-item"><a class="page-link" href="#" onclick="nextPage(' . $i . ')">' . $i . '</a></li>';
         }
     }
 
